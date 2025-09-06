@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Itinerary Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet.js for OpenStreetMap -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>AI Travel</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    AI-Powered Travel Itinerary Generator
+                </h1>
+                <p class="hero-subtitle">
+                    Create optimized, personalized travel plans in under 2 minutes
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">&lt;2 min</span>
+                        <span class="stat-label">Generation Time</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">±5%</span>
+                        <span class="stat-label">Budget Accuracy</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4.5/5</span>
+                        <span class="stat-label">User Satisfaction</span>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="scrollToForm()">
+                    <i class="fas fa-rocket"></i>
+                    Start Planning
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <div class="element element-1"></div>
+                    <div class="element element-2"></div>
+                    <div class="element element-3"></div>
+                    <div class="element element-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Input System -->
+    <section id="form" class="form-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Smart Input System</h2>
+                <p>Tell us about your dream trip and we'll create the perfect itinerary</p>
+            </div>
+            
+            <form id="itineraryForm" class="itinerary-form">
+                <div class="form-grid">
+                    <!-- Destination -->
+                    <div class="form-group">
+                        <label for="destination">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Destination
+                        </label>
+                        <input type="text" id="destination" name="destination" placeholder="Where do you want to go?" required>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="form-group">
+                        <label for="duration">
+                            <i class="fas fa-calendar-alt"></i>
+                            Duration
+                        </label>
+                        <select id="duration" name="duration" required>
+                            <option value="">Select duration</option>
+                            <option value="1">1 day</option>
+                            <option value="2">2 days</option>
+                            <option value="3">3 days</option>
+                            <option value="5">5 days</option>
+                            <option value="7">1 week</option>
+                            <option value="10">10 days</option>
+                            <option value="14">2 weeks</option>
+                        </select>
+                    </div>
+
+                    <!-- Budget -->
+                    <div class="form-group">
+                        <label for="budget">
+                            <i class="fas fa-dollar-sign"></i>
+                            Budget (USD)
+                        </label>
+                        <input type="number" id="budget" name="budget" placeholder="Enter your budget" min="100" required>
+                    </div>
+
+                    <!-- Group Size -->
+                    <div class="form-group">
+                        <label for="groupSize">
+                            <i class="fas fa-users"></i>
+                            Group Size
+                        </label>
+                        <select id="groupSize" name="groupSize" required>
+                            <option value="">Select group size</option>
+                            <option value="1">Solo Traveler</option>
+                            <option value="2">Couple</option>
+                            <option value="3">3 people</option>
+                            <option value="4">4 people</option>
+                            <option value="5">5+ people</option>
+                        </select>
+                    </div>
+
+                    <!-- Interests -->
+                    <div class="form-group full-width">
+                        <label>
+                            <i class="fas fa-heart"></i>
+                            Interests (Select all that apply)
+                        </label>
+                        <div class="interests-grid">
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="culture">
+                                <span class="interest-icon">🏛️</span>
+                                <span>Culture & History</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="nature">
+                                <span class="interest-icon">🌲</span>
+                                <span>Nature & Outdoors</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="food">
+                                <span class="interest-icon">🍽️</span>
+                                <span>Food & Dining</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="adventure">
+                                <span class="interest-icon">🏔️</span>
+                                <span>Adventure</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="nightlife">
+                                <span class="interest-icon">🌃</span>
+                                <span>Nightlife</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="shopping">
+                                <span class="interest-icon">🛍️</span>
+                                <span>Shopping</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="relaxation">
+                                <span class="interest-icon">🏖️</span>
+                                <span>Relaxation</span>
+                            </label>
+                            <label class="interest-item">
+                                <input type="checkbox" name="interests" value="photography">
+                                <span class="interest-icon">📸</span>
+                                <span>Photography</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Accommodation Preference -->
+                    <div class="form-group">
+                        <label for="accommodation">
+                            <i class="fas fa-bed"></i>
+                            Accommodation
+                        </label>
+                        <select id="accommodation" name="accommodation" required>
+                            <option value="">Select preference</option>
+                            <option value="budget">Budget (Hostels, Budget Hotels)</option>
+                            <option value="mid-range">Mid-range (3-4 Star Hotels)</option>
+                            <option value="luxury">Luxury (5 Star Hotels, Resorts)</option>
+                            <option value="unique">Unique (Boutique, Airbnb)</option>
+                        </select>
+                    </div>
+
+                    <!-- Date Range -->
+                    <div class="form-group">
+                        <label for="dateRange">
+                            <i class="fas fa-calendar"></i>
+                            Travel Dates (Optional)
+                        </label>
+                        <div class="date-picker-container">
+                            <input type="date" id="dateRange" name="dateRange" min="2024-01-01" max="2025-12-31">
+                            <button type="button" class="calendar-btn" onclick="openCalendar()">
+                                <i class="fas fa-calendar-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-button">
+                        <i class="fas fa-magic"></i>
+                        Generate My Itinerary
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Loading Section -->
+    <section id="loading" class="loading-section" style="display: none;">
+        <div class="container">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>AI is crafting your perfect itinerary...</h3>
+                <p>This usually takes less than 2 minutes</p>
+                <div class="loading-steps">
+                    <div class="step active">
+                        <i class="fas fa-search"></i>
+                        <span>Analyzing destination</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-route"></i>
+                        <span>Optimizing routes</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-calculator"></i>
+                        <span>Balancing budget</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-check"></i>
+                        <span>Finalizing plan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h2>Your AI-Generated Itinerary</h2>
+                <div class="results-actions">
+                    <button class="action-btn" onclick="saveItinerary()">
+                        <i class="fas fa-save"></i>
+                        Save
+                    </button>
+                    <button class="action-btn" onclick="shareItinerary()">
+                        <i class="fas fa-share"></i>
+                        Share
+                    </button>
+                    <button class="action-btn" onclick="exportCalendar()">
+                        <i class="fas fa-calendar-plus"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-content">
+                <!-- Budget Breakdown -->
+                <div class="budget-breakdown">
+                    <h3>Budget Breakdown</h3>
+                    <p class="budget-subtitle">Click on any category to see detailed recommendations</p>
+                    <div class="budget-chart">
+                        <div class="budget-item clickable" onclick="showBudgetDetails('accommodation')">
+                            <div class="budget-item-content">
+                                <span class="budget-label">
+                                    <i class="fas fa-bed"></i>
+                                    Accommodation
+                                </span>
+                                <span class="budget-amount" id="accommodation-cost">$0</span>
+                            </div>
+                            <i class="fas fa-chevron-right budget-arrow"></i>
+                        </div>
+                        <div class="budget-item clickable" onclick="showBudgetDetails('transportation')">
+                            <div class="budget-item-content">
+                                <span class="budget-label">
+                                    <i class="fas fa-plane"></i>
+                                    Transportation
+                                </span>
+                                <span class="budget-amount" id="transportation-cost">$0</span>
+                            </div>
+                            <i class="fas fa-chevron-right budget-arrow"></i>
+                        </div>
+                        <div class="budget-item clickable" onclick="showBudgetDetails('activities')">
+                            <div class="budget-item-content">
+                                <span class="budget-label">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Activities
+                                </span>
+                                <span class="budget-amount" id="activities-cost">$0</span>
+                            </div>
+                            <i class="fas fa-chevron-right budget-arrow"></i>
+                        </div>
+                        <div class="budget-item clickable" onclick="showBudgetDetails('food')">
+                            <div class="budget-item-content">
+                                <span class="budget-label">
+                                    <i class="fas fa-utensils"></i>
+                                    Food
+                                </span>
+                                <span class="budget-amount" id="food-cost">$0</span>
+                            </div>
+                            <i class="fas fa-chevron-right budget-arrow"></i>
+                        </div>
+                        <div class="budget-total">
+                            <span class="budget-label">Total</span>
+                            <span class="budget-amount" id="total-cost">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Details Modal -->
+                <div id="budgetDetailsModal" class="budget-modal" style="display: none;">
+                    <div class="budget-modal-content">
+                        <div class="budget-modal-header">
+                            <h3 id="budgetModalTitle">Budget Details</h3>
+                            <button class="close-modal" onclick="closeBudgetDetails()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="budget-modal-body" id="budgetModalBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline-container">
+                    <div class="timeline-suggestions-wrapper">
+                        <div class="timeline-main">
+                            <h3>Day-by-Day Timeline</h3>
+                            <div id="timeline" class="timeline">
+                                <!-- Timeline items will be generated here -->
+                            </div>
+                        </div>
+                        <div class="suggested-activities-panel">
+                            <h3>Suggested Activities</h3>
+                            <div id="suggested-activities" class="suggested-activities-list">
+                                <!-- Suggested activities will be generated here -->
+                            </div>
+                            <div class="suggested-activities-note">
+                                <small>Drag activities into your itinerary to add them. Adding activities may increase your budget or trip duration.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Integration -->
+                <div class="map-container">
+                    <h3>Route Visualization</h3>
+                    <div id="map" class="map">
+                        <!-- Google Maps will be integrated here -->
+                    </div>
+                    <div class="map-controls">
+                        <button id="showRoute" class="map-control-btn">
+                            <i class="fas fa-route"></i>
+                            Show Route
+                        </button>
+                        <button id="showMarkers" class="map-control-btn">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Show Activities
+                        </button>
+                        <button id="centerMap" class="map-control-btn">
+                            <i class="fas fa-crosshairs"></i>
+                            Center Map
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Key Solution Features</h2>
+                <p>Powered by advanced AI technology</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Powered Optimization</h3>
+                    <ul>
+                        <li>Multi-objective itinerary optimization</li>
+                        <li>Real-time budget balancing</li>
+                        <li>Route optimization minimizing travel time</li>
+                        <li>Interest-based activity recommendations</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Interactive Visualization</h3>
+                    <ul>
+                        <li>Google Maps integration with planned routes</li>
+                        <li>Day-by-day timeline view with activities</li>
+                        <li>Budget breakdown charts and cost tracking</li>
+                        <li>Drag-and-drop itinerary modifications</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-Time Data Integration</h3>
+                    <ul>
+                        <li>Live pricing from multiple sources</li>
+                        <li>Weather-based activity suggestions</li>
+                        <li>Local events and seasonal recommendations</li>
+                        <li>Crowd prediction and timing optimization</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>User Experience Features</h3>
+                    <ul>
+                        <li>Save and share itineraries</li>
+                        <li>Export to calendar applications</li>
+                        <li>Mobile-responsive design</li>
+                        <li>Offline itinerary access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AI Travel</h4>
+                    <p>Revolutionizing travel planning with AI-powered optimization</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Smart Input System</li>
+                        <li>AI Optimization</li>
+                        <li>Real-time Data</li>
+                        <li>Interactive Maps</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Ready to transform your travel planning?</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Travel Itinerary Generator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
